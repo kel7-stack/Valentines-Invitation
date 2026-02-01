@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+
+  <!-- =============================
+       EASY TO EDIT SECTION ✏️
+       ============================= -->
+  <script>
+    const settings = {
+      prefixName: "Asawa ko",
+      mainQuestion: "Will you be my Valentine? 💖",
+      subText: "May pagkain, tawanan, at lambingan. Always.",
+      yesMessage: "Yayyy!! 🥰 Thank you for choosing me — always and forever 💞",
+      dateLine: "🎬 Movie date — after niyo mag lunch 😊",
+      finalMessage: "See you at the movies 😘",
+      footerText: "Made with love 💖"
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fbc2eb);
+      background-size: 400% 400%;
+      animation: bgMove 12s ease infinite;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp linear infinite;
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(.8); opacity: .9; }
+      to { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+
+    .center {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card, .page2, .page3 {
+      background: rgba(255,255,255,.95);
+      color: #333;
+      border-radius: 24px;
+      box-shadow: 0 30px 60px rgba(0,0,0,.35);
+      animation: popIn .5s ease;
+    }
+
+    .card {
+      padding: 36px 28px 28px;
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+      position: relative;
+    }
+
+    h1, h2 {
+      color: #ff4d6d;
+      margin: 0 0 10px;
+    }
+
+    p { color: #555; margin: 0 0 20px; }
+
+    .btns { display: flex; justify-content: center; gap: 10px; }
+
+    button {
+      padding: 12px 26px;
+      font-size: 16px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: #fff;
+    }
+
+    #yesBtn:hover { transform: scale(1.08); background: #ff1e4d; }
+
+    #noBtn {
+      background: #eee;
+      color: #333;
+      position: absolute;
+    }
+
+    .footer { margin-top: 16px; font-size: 12px; color: #888; }
+
+    /* PAGE 2 */
+    .page2 {
+      display: none;
+      padding: 22px;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .movies {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 160px;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 10px;
+    }
+
+    .movie {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,.15);
+      text-align: center;
+    }
+
+    .movie img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .movie .title { padding: 8px; font-weight: 600; font-size: 14px; }
+
+    .movie button {
+      margin-bottom: 10px;
+      background: #ff4d6d;
+      color: #fff;
+      font-size: 14px;
+      padding: 6px 14px;
+    }
+
+    /* PAGE 3 */
+    .page3 {
+      display: none;
+      padding: 40px 28px;
+      text-align: center;
+      max-width: 420px;
+    }
+
+    @keyframes popIn { from { transform: scale(.85); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND MUSIC -->
+  <!-- Upload your own MP3 named kind-of.mp3 to the repo -->
+  <audio id="bgm" autoplay loop>
+    <source src="kind-of.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="center">
+
+    <!-- PAGE 1 -->
+    <div class="card" id="page1">
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+      <div class="btns">
+        <button id="yesBtn">Yes 💘</button>
+        <button id="noBtn">No 🙃</button>
+      </div>
+      <div class="footer" id="footer"></div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page2" id="page2">
+      <h2 id="yesTitle"></h2>
+      <p id="dateLine"></p>
+
+      <h2>Pick a movie 🍿</h2>
+      <p>Swipe and tap what you want to watch</p>
+
+      <div class="movies">
+        <div class="movie"><img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"><div class="title">Avengers: Endgame</div><button onclick="pickMovie('Avengers: Endgame')">Pick this</button></div>
+        <div class="movie"><img src="https://image.tmdb.org/t/p/w500/5GbkL9DDRzq3A21nR7G4YH0W5eJ.jpg"><div class="title">The Notebook</div><button onclick="pickMovie('The Notebook')">Pick this</button></div>
+        <div class="movie"><img src="https://image.tmdb.org/t/p/w500/4nssBcQUBadCTBjrAkX46mVEKts.jpg"><div class="title">Spirited Away</div><button onclick="pickMovie('Spirited Away')">Pick this</button></div>
+        <div class="movie"><img src="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"><div class="title">Train to Busan</div><button onclick="pickMovie('Train to Busan')">Pick this</button></div>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page3" id="page3">
+      <h1 id="finalText"></h1>
+    </div>
+
+  </div>
+
+  <script>
+    // text
+    document.getElementById('title').innerText = `${settings.prefixName}, ${settings.mainQuestion}`;
+    document.getElementById('subtitle').innerText = settings.subText;
+    document.getElementById('footer').innerText = settings.footerText;
+
+    // floating hearts
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.innerText = '💖';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = 6 + Math.random() * 4 + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 10000);
+    }, 700);
+
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    noBtn.addEventListener('mouseover', () => {
+      noBtn.style.left = Math.random() * (window.innerWidth - noBtn.offsetWidth) + 'px';
+      noBtn.style.top = Math.random() * (window.innerHeight - noBtn.offsetHeight) + 'px';
+    });
+
+    yesBtn.addEventListener('click', () => {
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('page2').style.display = 'block';
+      document.getElementById('yesTitle').innerText = settings.yesMessage;
+      document.getElementById('dateLine').innerText = settings.dateLine;
+    });
+
+    function pickMovie(name) {
+      document.getElementById('page2').style.display = 'none';
+      document.getElementById('page3').style.display = 'block';
+      document.getElementById('finalText').innerText = `${settings.finalMessage}\n🍿 ${name}`;
+    }
+  </script>
+</body>
+</html>
